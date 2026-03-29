@@ -35,14 +35,14 @@ export default function Countdown() {
 
   return (
     <section className={styles.section} id="countdown">
-      <h2 className={styles.title}>Ton cadeau arrive dans...</h2>
+      <h2 className={styles.title}>Ton cadeau n'est pas encore arrivé. Reviens dans...</h2>
 
       {timeLeft.done ? (
         /* ===== Compte à rebours terminé ===== */
         <div className={styles.revealed}>
           <span className={styles.stars} aria-hidden="true">⭐</span>
           <p className={styles.revealedMsg}>
-            🎁 C'est l'heure Zoé !<br />Va voir ton cadeau !
+            🎁 C'est l'heure Zoé !<br />Va voir ta boîte mail !
           </p>
           <span className={styles.stars} aria-hidden="true">🌟</span>
         </div>
