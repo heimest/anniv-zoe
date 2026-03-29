@@ -1,0 +1,163 @@
+/* ===== Hero Section ===== */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+
+  /* Dégradé animé en arrière-plan */
+  background: linear-gradient(
+    135deg,
+    #ff9a9e,
+    #fad0c4,
+    #ffecd2,
+    #a18cd1,
+    #fbc2eb,
+    #ff9a9e
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Le grand "25" décoratif en arrière-plan */
+.bigNumber {
+  position: absolute;
+  font-family: var(--font-title);
+  font-size: clamp(200px, 40vw, 420px);
+  color: rgba(255, 255, 255, 0.18);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -10px;
+  z-index: 0;
+}
+
+/* Contenu central */
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+
+  /* Animation d'entrée fade-in + montée */
+  animation: fadeInUp 1s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  color: #fff;
+  text-shadow:
+    0 2px 10px rgba(124, 58, 237, 0.4),
+    0 0 40px rgba(255, 107, 157, 0.5);
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 3.5vw, 2rem);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+
+/* Badge "25 ans" sous le sous-titre */
+.badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  padding: 0.5rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #fff;
+  letter-spacing: 1px;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+
+/* Flèche de scroll */
+.scrollArrow {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  animation: bounce 1.8s ease-in-out infinite;
+  cursor: pointer;
+  font-size: 2rem;
+  opacity: 0.8;
+  border: none;
+  background: none;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(10px); }
+}
+
+/* ===== Confettis CSS ===== */
+.confettiWrapper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* On génère 20 confettis via nth-child en CSS */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: fall var(--duration) var(--delay) ease-in infinite;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-20px) rotate(0deg);
+  }
+  100% {
+    opacity: 0.2;
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* Couleurs et positions variées via custom properties inline */

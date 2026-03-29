@@ -1,0 +1,11 @@
+/* Mise en page principale */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navigation de scroll douce (facultatif) */
+nav {
+  display: none;
+}
